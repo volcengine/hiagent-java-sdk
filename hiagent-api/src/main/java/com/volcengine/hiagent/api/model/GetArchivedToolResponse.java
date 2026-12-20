@@ -16,8 +16,6 @@ package com.volcengine.hiagent.api.model;
 import com.google.gson.annotations.SerializedName;
 import com.volcengine.model.AbstractResponse;
 
-import java.util.List;
-
 public class GetArchivedToolResponse extends AbstractResponse {
 
     @SerializedName("PluginID")
@@ -31,6 +29,15 @@ public class GetArchivedToolResponse extends AbstractResponse {
 
     @SerializedName("InputSchema")
     private FieldDefinition inputSchema;
+
+    @SerializedName("OutputSchema")
+    private FieldDefinition outputSchema;
+
+    @SerializedName("InputSchemaJSON")
+    private String inputSchemaJSON;
+
+    @SerializedName("OutputSchemaJSON")
+    private String outputSchemaJSON;
 
     public String getPluginID() {
         return pluginID;
@@ -62,5 +69,17 @@ public class GetArchivedToolResponse extends AbstractResponse {
 
     public void setInputSchema(FieldDefinition inputSchema) {
         this.inputSchema = inputSchema;
+    }
+
+    public FieldDefinition getOutputSchema() {
+        return outputSchema;
+    }
+
+    public String getInputSchemaJSON() {
+        return inputSchemaJSON;
+    }
+
+    public String getOutputSchemaJSON() {
+        return outputSchemaJSON;
     }
 }

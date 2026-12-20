@@ -51,7 +51,7 @@ public class ChatClient extends BaseApiClient {
 
     public GetAppConfigPreviewResponse getApp(GetAppConfigPreviewRequest request)
             throws IOException, InterruptedException, ApiException {
-        return post("get_app", request, GetAppConfigPreviewResponse.class);
+        return post("get_app_config_preview", request, GetAppConfigPreviewResponse.class);
     }
 
     public BlockingChatResponse chatBlocking(ChatRequest request)
@@ -191,6 +191,23 @@ public class ChatClient extends BaseApiClient {
     public SyncRunAppWorkflowResponse asyncResumeAppWorkflow(AsyncResumeAppWorkflowRequest request)
             throws IOException, InterruptedException, ApiException {
         return post("async_resume_app_workflow", request, SyncRunAppWorkflowResponse.class);
+    }
+
+    public EmptyResponse stopRunAppWorkflow(StopRunAppWorkflowRequest request)
+            throws IOException, InterruptedException, ApiException {
+        return post("stop_run_app_workflow", request, EmptyResponse.class);
+    }
+
+    public SyncRunAppWorkflowResponse syncResumeAppWorkflow(SyncResumeAppWorkflowRequest request)
+            throws IOException, InterruptedException, ApiException {
+        request.setStream(false);
+        return post("sync_resume_app_workflow", request, SyncRunAppWorkflowResponse.class);
+    }
+
+    public Iterable<WorkflowEvent> syncResumeAppWorkflowStreaming(SyncResumeAppWorkflowRequest request)
+            throws IOException, InterruptedException, ApiException {
+        request.setStream(true);
+        return postStream("sync_resume_app_workflow", request, this::parseWorkflowEvent);
     }
 
     public EmptyResponse setConversationTop(SetConversationTopRequest request)

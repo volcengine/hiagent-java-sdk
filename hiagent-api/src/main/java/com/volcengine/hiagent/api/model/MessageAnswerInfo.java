@@ -15,6 +15,8 @@ package com.volcengine.hiagent.api.model;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 public class MessageAnswerInfo {
 
     @SerializedName("Answer")
@@ -40,6 +42,12 @@ public class MessageAnswerInfo {
 
     @SerializedName("TracingJsonStr")
     private String tracingJsonStr;
+
+    @SerializedName("TraceTruncated")
+    private Boolean traceTruncated;
+
+    @SerializedName("ArtifactManifest")
+    private ArtifactManifest artifactManifest;
 
     public String getAnswer() {
         return answer;
@@ -103,5 +111,101 @@ public class MessageAnswerInfo {
 
     public void setTracingJsonStr(String tracingJsonStr) {
         this.tracingJsonStr = tracingJsonStr;
+    }
+
+    public Boolean getTraceTruncated() {
+        return traceTruncated;
+    }
+
+    public ArtifactManifest getArtifactManifest() {
+        return artifactManifest;
+    }
+
+    public static class ArtifactManifest {
+        @SerializedName("Ready")
+        private Boolean ready;
+
+        @SerializedName("Items")
+        private List<ArtifactReference> items;
+
+        public Boolean getReady() {
+            return ready;
+        }
+
+        public List<ArtifactReference> getItems() {
+            return items;
+        }
+    }
+
+    public static class ArtifactReference {
+        @SerializedName("ArtifactID")
+        private String artifactID;
+
+        @SerializedName("SessionID")
+        private String sessionID;
+
+        @SerializedName("RunID")
+        private String runID;
+
+        @SerializedName("RefID")
+        private String refID;
+
+        @SerializedName("VersionID")
+        private String versionID;
+
+        @SerializedName("Name")
+        private String name;
+
+        @SerializedName("MIMEType")
+        private String mimeType;
+
+        @SerializedName("SizeBytes")
+        private Long sizeBytes;
+
+        @SerializedName("SHA256")
+        private String sha256;
+
+        @SerializedName("Seq")
+        private Long seq;
+
+        public String getArtifactID() {
+            return artifactID;
+        }
+
+        public String getSessionID() {
+            return sessionID;
+        }
+
+        public String getRunID() {
+            return runID;
+        }
+
+        public String getRefID() {
+            return refID;
+        }
+
+        public String getVersionID() {
+            return versionID;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getMimeType() {
+            return mimeType;
+        }
+
+        public Long getSizeBytes() {
+            return sizeBytes;
+        }
+
+        public String getSha256() {
+            return sha256;
+        }
+
+        public Long getSeq() {
+            return seq;
+        }
     }
 }

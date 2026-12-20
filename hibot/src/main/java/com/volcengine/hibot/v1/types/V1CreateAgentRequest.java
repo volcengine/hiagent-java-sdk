@@ -7,6 +7,7 @@ import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class V1CreateAgentRequest {
+    @JsonProperty("SkipVersionCreation") public Boolean skipVersionCreation;
     @JsonProperty("WorkspaceID") public String workspaceId;
     @JsonProperty("Name") public String name;
     @JsonProperty("Description") public String description;

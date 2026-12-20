@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class V1FeishuChannelConfig {
+    @JsonProperty("VaultID") public String vaultId;
     @JsonProperty("AppID") public String appId;
     @JsonProperty("AppSecret") public String appSecret;
     @JsonProperty("EncryptKey") public String encryptKey;

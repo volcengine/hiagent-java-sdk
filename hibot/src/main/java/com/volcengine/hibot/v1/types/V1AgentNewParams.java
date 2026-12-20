@@ -9,6 +9,7 @@ public final class V1AgentNewParams {
     public String envId;
     public V1ManagedAgentModelConfigParams model;
     public String system;
+    public Boolean skipVersionCreation;
     public List<V1AgentNewParamsToolUnion> tools;
     public List<V1ManagedAgentResourceRefParams> resources;
 

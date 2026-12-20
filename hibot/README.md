@@ -140,9 +140,15 @@ below for reference.
   default environment via `EnvironmentsService.list` when the caller omits
   `EnvironmentID`, mirroring Go's auto-pick logic. Skills/MCPs/Resources are
   partitioned client-side into the corresponding TOP fields.
-- **Uploads.** `UploadsService.uploadBlob` POSTs to the `/up` subpath with the
-  `Filename` query parameter and forwards arbitrary `Content-Type`s, matching
-  the Go SDK exactly.
+- **Uploads.** `uploadFile(new V1UploadFileParams(filename, contentType), bytes)`
+  posts signed multipart data to `/v1/files/upload`. Pass its `fileId` to
+  `V1MessageFile.fileId` for chat. The endpoint must forward that route to
+  Hibot. Keep using `uploadBlob` for raw skill and resource blobs.
+- **Channel credentials.** Set `vaultId` on the Feishu or WeCom config instead
+  of providing inline bot credentials. `null` omits `VaultID`. A blank value
+  is invalid on both create and update; it does not unbind the channel.
+- **Agent snapshots.** Leave `skipVersionCreation` unset for normal snapshots.
+  Set it to `true` only for native Runtime agents used with `AgentVersionRef=latest`.
 - **Base models constant.** `BaseModels.ALL` is a `Collections.unmodifiableList<BaseModel>`;
   the Go counterpart is a package-level `[]BaseModel` slice.
 

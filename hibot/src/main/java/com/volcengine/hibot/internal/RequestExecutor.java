@@ -77,6 +77,8 @@ public final class RequestExecutor {
         public final String action;
         public final Object body;
         public boolean stream;
+        public String path;
+        public boolean workspaceHeader;
         public boolean retryable = true;
         public long readTimeoutSeconds = -1;
 
@@ -239,7 +241,9 @@ public final class RequestExecutor {
         }
         // The TOP gateway exposes the up service at /up sub-path; the root path
         // does not accept up Actions. (Mirrors go/hibot/internal/request.)
-        if ("up".equals(req.service)) {
+        if (req.path != null) {
+            url.append(req.path);
+        } else if ("up".equals(req.service)) {
             url.append("/up");
         }
         url.append("?Action=").append(encode(req.action));
@@ -259,6 +263,7 @@ public final class RequestExecutor {
         // Signing
         Map<String, String> headersForSign = new LinkedHashMap<>();
         headersForSign.put("content-type", ct);
+        if (req.workspaceHeader) headersForSign.put("x-top-workspace-id", workspaceId);
         if (productCode != null) {
             headersForSign.put("x-trace-product-code", productCode);
         }
@@ -275,6 +280,7 @@ public final class RequestExecutor {
                 .header("X-Content-Sha256", signed.xContentSha256)
                 .header("Authorization", signed.authorization);
         if (productCode != null) b.header("X-Trace-Product-Code", productCode);
+        if (req.workspaceHeader) b.header("X-Top-Workspace-Id", workspaceId);
         if (req.stream) {
             b.header("Accept", "text/event-stream");
         }

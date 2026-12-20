@@ -56,6 +56,7 @@ public final class AgentsService {
             Bodies.putIfNotEmpty(body, "ModelID", params.model.id);
         }
         body.put("EnvID", envId);
+        if (params.skipVersionCreation != null) body.put("SkipVersionCreation", params.skipVersionCreation);
         if (params.system != null) {
             body.put("SystemPrompt", params.system);
         }
@@ -145,6 +146,7 @@ public final class AgentsService {
         Bodies.putIfNotEmpty(body, "WorkspaceID", params.workspaceId);
         body.put("AgentID", params.agentId);
         if (params.description != null) body.put("Description", params.description);
+        if (params.skipVersionCreation != null) body.put("SkipVersionCreation", params.skipVersionCreation);
         if (params.modelId != null) body.put("ModelID", params.modelId);
         if (params.envId != null) body.put("EnvID", params.envId);
         if (params.system != null) body.put("SystemPrompt", params.system);

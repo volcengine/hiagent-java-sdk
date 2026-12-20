@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class V1WeComChannelConfig {
+    @JsonProperty("VaultID") public String vaultId;
     @JsonProperty("BotID") public String botId;
     @JsonProperty("Secret") public String secret;
 

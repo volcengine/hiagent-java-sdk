@@ -57,6 +57,9 @@ public class SyncRunAppWorkflowResponse extends AbstractResponse {
     @SerializedName("costToken")
     private Integer costToken;
 
+    @SerializedName("result_artifacts")
+    private List<ResultArtifact> resultArtifacts;
+
     public String getRunId() {
         return runId;
     }
@@ -151,5 +154,74 @@ public class SyncRunAppWorkflowResponse extends AbstractResponse {
 
     public void setCostToken(Integer costToken) {
         this.costToken = costToken;
+    }
+
+    public List<ResultArtifact> getResultArtifacts() {
+        return resultArtifacts;
+    }
+
+    public static class ResultArtifact {
+        @SerializedName("up_workspace_id")
+        private String upWorkspaceID;
+
+        @SerializedName("namespace")
+        private String namespace;
+
+        @SerializedName("artifact_id")
+        private String artifactID;
+
+        @SerializedName("ref_id")
+        private String refID;
+
+        @SerializedName("version_id")
+        private String versionID;
+
+        @SerializedName("seq")
+        private Long seq;
+
+        @SerializedName("name")
+        private String name;
+
+        @SerializedName("content_type")
+        private String contentType;
+
+        @SerializedName("size_bytes")
+        private Long sizeBytes;
+
+        public String getArtifactID() {
+            return artifactID;
+        }
+
+        public String getUpWorkspaceID() {
+            return upWorkspaceID;
+        }
+
+        public String getNamespace() {
+            return namespace;
+        }
+
+        public String getRefID() {
+            return refID;
+        }
+
+        public String getVersionID() {
+            return versionID;
+        }
+
+        public Long getSeq() {
+            return seq;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getContentType() {
+            return contentType;
+        }
+
+        public Long getSizeBytes() {
+            return sizeBytes;
+        }
     }
 }

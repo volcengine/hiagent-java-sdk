@@ -15,8 +15,8 @@ package com.volcengine.hiagent.api.model;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 public class SyncResumeAppWorkflowRequest {
 
@@ -24,9 +24,9 @@ public class SyncResumeAppWorkflowRequest {
     private String userID;
 
     @SerializedName("UserType")
-    private List<String> userType;
+    private String userType;
 
-    @SerializedName("RunID")
+    @SerializedName("RunId")
     private String runID;
 
     @SerializedName("Input")
@@ -46,11 +46,26 @@ public class SyncResumeAppWorkflowRequest {
         this.userID = userID;
     }
 
+    /** @deprecated Use {@link #getUserTypeValue()} for the scalar wire value. */
+    @Deprecated
     public List<String> getUserType() {
+        return userType == null ? null : Collections.singletonList(userType);
+    }
+
+    /** @deprecated Use {@link #setUserTypeValue(String)}. */
+    @Deprecated
+    public void setUserType(List<String> userType) {
+        if (userType != null && userType.size() > 1) {
+            throw new IllegalArgumentException("UserType accepts only one value");
+        }
+        this.userType = userType == null || userType.isEmpty() ? null : userType.get(0);
+    }
+
+    public String getUserTypeValue() {
         return userType;
     }
 
-    public void setUserType(List<String> userType) {
+    public void setUserTypeValue(String userType) {
         this.userType = userType;
     }
 

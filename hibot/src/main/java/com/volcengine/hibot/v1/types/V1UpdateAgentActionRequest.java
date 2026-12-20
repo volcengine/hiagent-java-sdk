@@ -7,6 +7,7 @@ import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class V1UpdateAgentActionRequest {
+    @JsonProperty("SkipVersionCreation") public Boolean skipVersionCreation;
     @JsonProperty("WorkspaceID") public String workspaceId;
     @JsonProperty("AgentID") public String agentId;
     @JsonProperty("Description") public String description;

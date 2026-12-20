@@ -17,6 +17,7 @@ import com.volcengine.hiagent.api.BaseApiClient;
 import com.volcengine.hiagent.api.ChatClient;
 import com.volcengine.hiagent.api.model.*;
 import com.volcengine.hiagent.api.model.base.ChatEvent;
+import com.volcengine.hiagent.api.model.base.WorkflowEvent;
 
 import java.io.IOException;
 import java.util.logging.Logger;
@@ -178,6 +179,21 @@ public class ChatService {
     public SyncRunAppWorkflowResponse asyncResumeAppWorkflow(AsyncResumeAppWorkflowRequest request)
             throws IOException, InterruptedException, BaseApiClient.ApiException {
         return this.chatClient.asyncResumeAppWorkflow(request);
+    }
+
+    public EmptyResponse stopRunAppWorkflow(StopRunAppWorkflowRequest request)
+            throws IOException, InterruptedException, BaseApiClient.ApiException {
+        return chatClient.stopRunAppWorkflow(request);
+    }
+
+    public SyncRunAppWorkflowResponse syncResumeAppWorkflow(SyncResumeAppWorkflowRequest request)
+            throws IOException, InterruptedException, BaseApiClient.ApiException {
+        return chatClient.syncResumeAppWorkflow(request);
+    }
+
+    public Iterable<WorkflowEvent> syncResumeAppWorkflowStreaming(SyncResumeAppWorkflowRequest request)
+            throws IOException, InterruptedException, BaseApiClient.ApiException {
+        return chatClient.syncResumeAppWorkflowStreaming(request);
     }
 
     public EmptyResponse setConversationTop(SetConversationTopRequest request)

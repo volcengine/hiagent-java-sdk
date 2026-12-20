@@ -41,6 +41,13 @@ public class GetConversationListResponse extends AbstractResponse {
         @SerializedName("ConversationName")
         private String conversationName;
 
+        @SerializedName("IsProcessing")
+        private Boolean isProcessing;
+
+        public Boolean getIsProcessing() {
+            return isProcessing;
+        }
+
         public String getAppConversationID() {
             return appConversationID;
         }

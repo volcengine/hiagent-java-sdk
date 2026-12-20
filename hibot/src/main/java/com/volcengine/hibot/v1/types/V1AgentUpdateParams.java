@@ -9,6 +9,7 @@ public final class V1AgentUpdateParams {
     public String modelId;
     public String envId;
     public String system;
+    public Boolean skipVersionCreation;
     public List<V1ManagedAgentSkillToolParams> skills;
     public List<V1ManagedAgentMCPToolParams> mcps;
     public List<V1ManagedAgentResourceRefParams> resources;

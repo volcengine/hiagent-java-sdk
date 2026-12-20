@@ -17,6 +17,9 @@ public final class ChannelsService {
     }
 
     public V1CreateChannelResponse create(V1CreateChannelActionRequest params) {
+        if (params != null && params.payload != null) {
+            validateCredentials(params.payload.feishuConfig, params.payload.weComConfig);
+        }
         return requester.doAction(
                 new RequestExecutor.Action(config.serverService(), Versions.SERVER, "CreateChannel", params),
                 new TypeReference<V1CreateChannelResponse>() {});
@@ -35,6 +38,9 @@ public final class ChannelsService {
     }
 
     public void update(V1UpdateChannelActionRequest params) {
+        if (params != null && params.payload != null) {
+            validateCredentials(params.payload.feishuConfig, params.payload.weComConfig);
+        }
         requester.doAction(
                 new RequestExecutor.Action(config.serverService(), Versions.SERVER, "UpdateChannel", params),
                 null);
@@ -44,5 +50,20 @@ public final class ChannelsService {
         requester.doAction(
                 new RequestExecutor.Action(config.serverService(), Versions.SERVER, "DeleteChannel", params),
                 null);
+    }
+
+    private static void validateCredentials(V1FeishuChannelConfig feishu, V1WeComChannelConfig wecom) {
+        if (feishu != null) validateVault(feishu.vaultId, feishu.appId, feishu.appSecret);
+        if (wecom != null) validateVault(wecom.vaultId, wecom.botId, wecom.secret);
+    }
+
+    private static void validateVault(String vaultId, String botId, String secret) {
+        if (vaultId == null) return;
+        if (vaultId.matches("(?U)\\s*")) {
+            throw new IllegalArgumentException("hibot: VaultID must not be blank");
+        }
+        if (botId != null || secret != null) {
+            throw new IllegalArgumentException("hibot: supply VaultID or inline channel credentials, not both");
+        }
     }
 }

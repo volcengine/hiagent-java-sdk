@@ -15,6 +15,8 @@
 package com.volcengine.hiagent.api;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.volcengine.hiagent.api.model.*;
 import com.volcengine.hiagent.api.model.base.ChatEvent;
 import com.volcengine.hiagent.api.model.base.WorkflowEvent;
@@ -27,6 +29,8 @@ import java.util.Map;
  * ChatClient类，用于与Chat API进行交互
  */
 public class ChatClient extends BaseApiClient {
+    private static final Gson CHAT_EVENT_GSON = new Gson();
+
     public ChatClient(String baseUrl, String apiKey) {
         super(baseUrl, apiKey);
     }
@@ -251,75 +255,86 @@ public class ChatClient extends BaseApiClient {
     }
 
     public ChatEvent parseChatEvent(String eventData) {
-        Gson gson = new Gson();
-        ChatEvent chatEvent = gson.fromJson(eventData, ChatEvent.class);
-        StreamingChatEventType eventType = StreamingChatEventType.fromValue(chatEvent.getEvent());
+        JsonObject payload = CHAT_EVENT_GSON.fromJson(eventData, JsonObject.class);
+        if (payload == null) {
+            throw new JsonParseException("对话事件必须是 JSON 对象");
+        }
+        return ChatEvent.fromPayload(payload, eventData, chatEventClass(payload));
+    }
+
+    private Class<? extends ChatEvent> chatEventClass(JsonObject payload) {
+        StreamingChatEventType eventType = StreamingChatEventType.fromValue(
+                payload.has("event") && !payload.get("event").isJsonNull() ? payload.get("event").getAsString() : null);
         if (eventType == null) {
-            return chatEvent;
+            return ChatEvent.class;
         }
         switch (eventType) {
             case MessageStart:
-                return gson.fromJson(eventData, MessageStartChatEvent.class);
+                return MessageStartChatEvent.class;
             case MessageEnd:
-                return gson.fromJson(eventData, MessageEndChatEvent.class);
+                return MessageEndChatEvent.class;
             case MessageFailed:
-                return gson.fromJson(eventData, MessageFailedChatEvent.class);
+                return MessageFailedChatEvent.class;
             case MessageOutputStart:
-                return gson.fromJson(eventData, MessageOutputStartChatEvent.class);
+                return MessageOutputStartChatEvent.class;
             case MessageOutputEnd:
-                return gson.fromJson(eventData, MessageOutputEndChatEvent.class);
+                return MessageOutputEndChatEvent.class;
             case Message:
-                return gson.fromJson(eventData, MessageChatEvent.class);
+                return MessageChatEvent.class;
             case MessageCost:
-                return gson.fromJson(eventData, MessageCostChatEvent.class);
+                return MessageCostChatEvent.class;
             case AgentJump:
-                return gson.fromJson(eventData, AgentJumpChatEvent.class);
+                return AgentJumpChatEvent.class;
             case AgentTakeOver:
-                return gson.fromJson(eventData, AgentTakeOverChatEvent.class);
+                return AgentTakeOverChatEvent.class;
             case QaRetrieve:
-                return gson.fromJson(eventData, QARetrieveChatEvent.class);
+                return QARetrieveChatEvent.class;
             case QaRetrieveEnd:
-                return gson.fromJson(eventData, QARetrieveEndChatEvent.class);
+                return QARetrieveEndChatEvent.class;
             case TerminologyRetrieve:
-                return gson.fromJson(eventData, TerminologyRetrieveChatEvent.class);
+                return TerminologyRetrieveChatEvent.class;
             case TerminologyRetrieveEnd:
-                return gson.fromJson(eventData, TerminologyRetrieveEndChatEvent.class);
+                return TerminologyRetrieveEndChatEvent.class;
+            case LongTermMemoryRetrieve:
+                return LongTermMemoryRetrieveChatEvent.class;
+            case LongTermMemoryRetrieve_end:
+                return LongTermMemoryRetrieveEndChatEvent.class;
             case KnowledgeRetrieve:
-                return gson.fromJson(eventData, KnowledgeRetrieveChatEvent.class);
+                return KnowledgeRetrieveChatEvent.class;
             case KnowledgeRetrieveEnd:
-                return gson.fromJson(eventData, KnowledgeRetrieveEndChatEvent.class);
+                return KnowledgeRetrieveEndChatEvent.class;
             case KnowledgeGraphRetrieve:
-                return gson.fromJson(eventData, KnowledgeGraphRetrieveChatEvent.class);
+                return KnowledgeGraphRetrieveChatEvent.class;
             case KnowledgeGraphRetrieveEnd:
-                return gson.fromJson(eventData, KnowledgeGraphRetrieveEndChatEvent.class);
+                return KnowledgeGraphRetrieveEndChatEvent.class;
             case AgentThought:
-                return gson.fromJson(eventData, AgentThoughtChatEvent.class);
+                return AgentThoughtChatEvent.class;
             case AgentThoughtEnd:
-                return gson.fromJson(eventData, AgentThoughtEndChatEvent.class);
+                return AgentThoughtEndChatEvent.class;
             case AgentThoughtUpdate:
-                return gson.fromJson(eventData, AgentThoughtUpdateChatEvent.class);
+                return AgentThoughtUpdateChatEvent.class;
             case ToolMessageOutputStart:
-                return gson.fromJson(eventData, ToolMessageOutputStartChatEvent.class);
+                return ToolMessageOutputStartChatEvent.class;
             case ToolMessage:
-                return gson.fromJson(eventData, ToolMessageChatEvent.class);
+                return ToolMessageChatEvent.class;
             case ToolMessageOutputEnd:
-                return gson.fromJson(eventData, ToolMessageOutputEndChatEvent.class);
+                return ToolMessageOutputEndChatEvent.class;
             case Interrupted:
-                return gson.fromJson(eventData, InterruptedChatEvent.class);
+                return InterruptedChatEvent.class;
             case AgentIntention:
-                return gson.fromJson(eventData, AgentIntentionChatEvent.class);
+                return AgentIntentionChatEvent.class;
             case Suggestion:
-                return gson.fromJson(eventData, SuggestionChatEvent.class);
+                return SuggestionChatEvent.class;
             case SuggestionCost:
-                return gson.fromJson(eventData, SuggestionCostChatEvent.class);
+                return SuggestionCostChatEvent.class;
             case ThinkMessageOutputStart:
-                return gson.fromJson(eventData, ThinkMessageOutputStartChatEvent.class);
+                return ThinkMessageOutputStartChatEvent.class;
             case ThinkMessage:
-                return gson.fromJson(eventData, ThinkMessageChatEvent.class);
+                return ThinkMessageChatEvent.class;
             case ThinkMessageOutputEnd:
-                return gson.fromJson(eventData, ThinkMessageOutputEndChatEvent.class);
+                return ThinkMessageOutputEndChatEvent.class;
             default:
-                return null;
+                return ChatEvent.class;
         }
     }
 

@@ -24,6 +24,9 @@ public class MessageCostChatEvent extends ChatEvent {
     @SerializedName("output_tokens")
     private Integer outputTokens;
 
+    @SerializedName("total_tokens")
+    private Integer totalTokens;
+
     @SerializedName("start_time_first_resp")
     private Long startTimeFirstResp;
 
@@ -47,6 +50,10 @@ public class MessageCostChatEvent extends ChatEvent {
 
     public void setOutputTokens(Integer outputTokens) {
         this.outputTokens = outputTokens;
+    }
+
+    public Integer getTotalTokens() {
+        return totalTokens;
     }
 
     public Long getStartTimeFirstResp() {

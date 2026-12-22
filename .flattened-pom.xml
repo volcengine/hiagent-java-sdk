@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.volcengine</groupId>
   <artifactId>hiagent-java-sdk</artifactId>
-  <version>3.1.1-rc1</version>
+  <version>3.3.0</version>
   <packaging>pom</packaging>
   <name>HiAgent Java SDK</name>
   <modules>
@@ -26,7 +26,7 @@
     <kotlin.version>2.2.0</kotlin.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <volcengine.version>0.2.30</volcengine.version>
-    <revision>3.1.1-rc1</revision>
+    <revision>3.3.0</revision>
     <maven.compiler.source>${java.version}</maven.compiler.source>
   </properties>
   <dependencyManagement>

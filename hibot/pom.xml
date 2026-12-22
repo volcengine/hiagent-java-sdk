@@ -12,6 +12,7 @@
   </parent>
 
   <artifactId>hibot</artifactId>
+  <version>3.1.1-rc1</version>
   <packaging>jar</packaging>
 
   <name>Hibot Java SDK</name>

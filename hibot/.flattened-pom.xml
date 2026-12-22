@@ -9,7 +9,7 @@
     <relativePath>..</relativePath>
   </parent>
   <artifactId>hibot</artifactId>
-  <version>3.3.0</version>
+  <version>3.1.1-rc1</version>
   <name>Hibot Java SDK</name>
   <description>Official Java SDK for the Hibot Managed Agent platform.</description>
   <properties>

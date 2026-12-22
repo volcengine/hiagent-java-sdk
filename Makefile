@@ -20,8 +20,9 @@ MVN_OPTS = -B
 
 # Modules
 MODULES = hiagent-api hiagent-components hiagent-eva hiagent-observe
+RELEASE_MODULES = hiagent-api,hiagent-chat,hiagent-components,hiagent-eva,hiagent-observe,hiagent-tool
 
-.PHONY: all build clean test install package deploy run help
+.PHONY: all build clean test install package release-modules deploy run help
 
 ## 默认任务：构建全部模块
 all: build
@@ -53,6 +54,11 @@ endif
 package:
 	$(MVN) $(MVN_OPTS) package
 
+## 打包六个 SDK 模块供手动上传，不包含 Hibot 或已发布的主包
+release-modules:
+	$(MVN) $(MVN_OPTS) -pl $(RELEASE_MODULES) -am clean verify
+	python3 scripts/package-release-modules.py $(RELEASE_MODULES)
+
 ## 安装到本地仓库
 install:
 	$(MVN) $(MVN_OPTS) install
@@ -79,6 +85,7 @@ help:
 	@echo "  make test        - 运行全部测试"
 	@echo "  make module MODULE=<模块名>  - 构建单个模块 ($(MODULES))"
 	@echo "  make package     - 打包所有模块"
+	@echo "  make release-modules - 生成独立 SDK 模块的 Maven 上传包"
 	@echo "  make install     - 安装到本地 Maven 仓库"
 	@echo "  make deploy      - 发布到远程 Maven 仓库"
 	@echo "  make run CLASS=<MainClass>  - 运行指定类"

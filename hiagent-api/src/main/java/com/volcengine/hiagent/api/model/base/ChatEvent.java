@@ -13,9 +13,20 @@
 // limitations under the License.
 package com.volcengine.hiagent.api.model.base;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
 
 public class ChatEvent {
+    private static final Gson GSON = new Gson();
+
+    private transient String rawJson;
+
+    @SerializedName("stream_id")
+    private String streamId;
+
+    @SerializedName("status")
+    private String status;
 
     @SerializedName("event")
     private String event;
@@ -31,6 +42,27 @@ public class ChatEvent {
 
     @SerializedName("created_at")
     private Integer createdAt;
+
+    public static ChatEvent fromPayload(JsonObject payload, String rawJson, Class<? extends ChatEvent> eventClass) {
+        ChatEvent event = GSON.fromJson(payload, eventClass);
+        event.rawJson = rawJson;
+        return event;
+    }
+
+    /**
+     * 返回收到的事件 JSON，不含 SSE 前缀。手动创建的事件返回 null。
+     */
+    public String getRawJson() {
+        return rawJson;
+    }
+
+    public String getStreamId() {
+        return streamId;
+    }
+
+    public String getStatus() {
+        return status;
+    }
 
     public String getEvent() {
         return event;
